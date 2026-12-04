@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Сколько осталось до лета: обратный отсчёт в вашем часовом поясе, шесть летних тем, шесть стилей табло, пыльца, светлячки, пузыри и летний список дел.">
+<meta name="description" content="Сколько осталось до лета: обратный отсчёт в вашем часовом поясе, шесть летних тем, шесть стилей табло, пыльца, светлячки, пузыри.">
 <meta name="theme-color" content="#fdf6e8" id="metaTheme">
 <title>До лета — обратный отсчёт до первого дня лета</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230aa5c4'/%3E%3Cg stroke='%23ffd166' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M32 8v7M32 49v7M8 32h7M49 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffd166'/%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="дополуночи">
 <meta property="og:title" content="До лета — обратный отсчёт до первого дня лета">
-<meta property="og:description" content="Сколько осталось до 1 июня, солнцестояния и проводов лета — в вашем часовом поясе. Летние темы, пыльца, светлячки и список дел.">
+<meta property="og:description" content="Сколько осталось до 1 июня, солнцестояния и проводов лета — в вашем часовом поясе. Летние темы, пыльца, светлячки.">
 <meta property="og:url" content="https://dopolunochi.xyz/leto/">
 <meta property="og:image" content="https://dopolunochi.xyz/leto/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,17 +47,17 @@ html{scrollbar-gutter:stable;scroll-behavior:smooth}
   --sun-core:#ffd25e;--sun-ray:#ffb03a;--wave1:#7fd8f7;--wave2:#35b6dd;--wave3:#0e8fb5;
   --scrim:rgba(18,48,67,.34);--hdr:rgba(253,246,232,.78);
 }
-[data-theme="tropic"]{
-  --bg0:#041a16;--aur1:#a3e635;--aur2:#14b8a6;--aur3:#f97316;
-  --ink:#eafff4;--muted:#93c4b0;--faint:#5d8a78;
-  --surface:rgba(7,51,42,.62);--surface2:rgba(10,66,52,.9);--line:rgba(163,230,53,.18);
-  --acc:#a3e635;--acc2:#2dd4bf;--acc3:#fb923c;
-  --good:#4ade80;--warn:#fbbf24;--bad:#fb7185;--info:#38bdf8;
-  --digit-ink:#f0fff6;--digit-acc:#bef264;--card-bg:#0a3a2c;--card-bg2:#05221b;
-  --card-line:rgba(163,230,53,.3);--seg-off:rgba(190,242,100,.1);
-  --num-a:#ffffff;--num-b:#d3f78e;--num-edge:rgba(2,16,12,.55);
-  --sun-core:#fde68a;--sun-ray:#a3e635;--wave1:#14b8a6;--wave2:#0d9488;--wave3:#065f46;
-  --scrim:rgba(2,14,11,.62);--hdr:rgba(4,26,22,.76);
+[data-theme="night"]{
+  --bg0:#070b1c;--aur1:#3b82f6;--aur2:#8b5cf6;--aur3:#22d3ee;
+  --ink:#e8ecff;--muted:#9aa6d4;--faint:#6b76a3;
+  --surface:rgba(14,20,48,.62);--surface2:rgba(20,28,64,.9);--line:rgba(148,163,255,.18);
+  --acc:#8ab4ff;--acc2:#c4b5fd;--acc3:#7dd3fc;
+  --good:#34d399;--warn:#fbbf24;--bad:#fb7185;--info:#60a5fa;
+  --digit-ink:#eef2ff;--digit-acc:#a5c8ff;--card-bg:#111a3d;--card-bg2:#080e24;
+  --card-line:rgba(138,180,255,.3);--seg-off:rgba(165,200,255,.1);
+  --num-a:#ffffff;--num-b:#bcd4ff;--num-edge:rgba(4,7,20,.55);
+  --sun-core:#e8ecf7;--sun-ray:#93a5d8;--wave1:#1e3a8a;--wave2:#172554;--wave3:#0b1230;
+  --scrim:rgba(4,7,20,.62);--hdr:rgba(7,11,28,.76);
 }
 [data-theme="sunset"]{
   --bg0:#1a0b2e;--aur1:#ff7a45;--aur2:#f43f5e;--aur3:#7c3aed;
@@ -175,6 +175,23 @@ main{position:relative;z-index:1;transition:margin-right .5s cubic-bezier(.22,1,
   filter:blur(.4px);box-shadow:0 0 90px color-mix(in srgb,var(--sun-core) 65%,transparent);animation:sunPulse 7s ease-in-out infinite}
 @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .light .sun .rays{opacity:.42}
+[data-theme="night"] .sun .rays{display:none}
+[data-theme="night"] .sun .core{inset:24%;filter:none;
+  background:
+    radial-gradient(circle at 63% 30%,rgba(90,105,150,.30) 0 7%,transparent 8%),
+    radial-gradient(circle at 38% 57%,rgba(90,105,150,.26) 0 9%,transparent 10%),
+    radial-gradient(circle at 66% 68%,rgba(90,105,150,.22) 0 5%,transparent 6%),
+    radial-gradient(circle at 36% 32%,#fffef8,#e6ebf7 52%,#b9c3da 76%,transparent 81%);
+  box-shadow:0 0 80px rgba(200,215,255,.45)}
+[data-theme="melon"] .sun,[data-theme="lavender"] .sun{display:none}
+[data-theme="sunset"] .sun{top:auto;bottom:4%;right:14%;width:min(48vw,400px)}
+[data-theme="sunset"] .sun .rays{opacity:.22;filter:blur(3px)}
+[data-theme="sunset"] .sun .core{inset:16%;filter:blur(.6px);
+  background:radial-gradient(circle at 50% 42%,#fff0c4,#ffb347 38%,#ff6b3d 66%,rgba(255,86,48,.45) 80%,transparent 85%);
+  box-shadow:0 0 130px rgba(255,120,60,.55)}
+[data-theme="sunset"] .sun .core::after{content:'';position:absolute;inset:0;border-radius:50%;
+  background:repeating-linear-gradient(180deg,transparent 0 9px,color-mix(in srgb,var(--bg0) 72%,transparent) 9px 13px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 42%,#000 62%);mask-image:linear-gradient(180deg,transparent 42%,#000 62%)}
 body.sun-off .sun{opacity:0}
 .waves{position:absolute;left:0;right:0;bottom:-2px;height:clamp(96px,17vh,180px);z-index:1;pointer-events:none;transition:opacity .7s}
 body.waves-off .waves{opacity:0}
@@ -198,6 +215,8 @@ h1 .yr{background:linear-gradient(100deg,var(--acc),var(--acc2) 55%,var(--acc3))
 .tpill:hover{color:var(--ink);transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
 .tpill.active{color:#fff;background:linear-gradient(120deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 6px 20px color-mix(in srgb,var(--acc) 32%,transparent)}
 .tpill.active small{opacity:.9}
+.tpill.link{text-decoration:none;color:var(--acc);border-style:dashed}
+.tpill.link:hover{color:var(--acc2)}
 /* ---- сцена табло ---- */
 .clock-stage{position:relative;isolation:isolate;width:100%;display:flex;justify-content:center}
 .clock-stage::before{content:'';position:absolute;inset:-20% -4%;z-index:-1;pointer-events:none;
@@ -337,46 +356,6 @@ section.block.tint2::before{content:'';position:absolute;inset:0;background:line
 #factText{font-size:clamp(.95rem,1.6vw,1.08rem);line-height:1.65;color:var(--ink);font-weight:500;min-height:3.3em;transition:opacity .22s,transform .22s}
 #factText.fade{opacity:0;transform:translateY(6px)}
 #factText b{color:var(--acc)}
-/* ---- летний список ---- */
-.listbox{border-radius:var(--rad);border:1px solid var(--line);background:var(--surface);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:1.3rem 1.4rem;position:relative}
-.listmeta{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;flex-wrap:wrap}
-.listcount{font-family:var(--disp);font-size:.9rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.listbar{flex:1;min-width:120px;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;border:1px solid var(--line)}
-.listbar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--good),var(--acc3));transition:width .45s cubic-bezier(.22,1,.36,1)}
-.listadd{display:flex;gap:.5rem;margin-bottom:.8rem}
-.listadd input{flex:1;min-width:0;font-family:var(--ui);font-size:.9rem;font-weight:500;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;transition:border-color .2s}
-.listadd input::placeholder{color:var(--faint)}
-.listadd input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
-.addbtn{flex:none;display:inline-flex;align-items:center;gap:.4rem;font-family:var(--ui);font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(120deg,var(--acc),var(--acc2));border:none;border-radius:12px;padding:.7rem 1rem;cursor:pointer;transition:transform .15s,box-shadow .2s}
-.addbtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 34%,transparent)}
-.addbtn:active{transform:scale(.97)}
-.addbtn svg{width:16px;height:16px}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem;align-items:center}
-.chip{font-family:var(--ui);font-size:.74rem;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:.34rem .8rem;cursor:pointer;transition:all .2s}
-.chip:hover{color:var(--ink);border-color:var(--acc)}
-.chip.active{color:#fff;background:linear-gradient(120deg,var(--acc),var(--acc3));border-color:transparent}
-.chip.ghost{margin-left:auto;color:var(--faint)}
-.chip.ghost:hover{color:var(--bad);border-color:var(--bad)}
-#listItems{list-style:none;display:flex;flex-direction:column;gap:.4rem}
-.li{display:flex;align-items:center;gap:.7rem;padding:.6rem .7rem;border-radius:12px;border:1px solid transparent;background:color-mix(in srgb,var(--surface2) 60%,transparent);transition:background-color .2s,border-color .2s,transform .2s,opacity .2s;animation:listIn .35s cubic-bezier(.22,1,.36,1) both}
-@keyframes listIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.li:hover{border-color:color-mix(in srgb,var(--acc) 35%,transparent);background:var(--surface2)}
-.li.done{opacity:.62}
-.li.done .txt{text-decoration:line-through;color:var(--muted)}
-.check{flex:none;width:26px;height:26px;border-radius:9px;border:1.6px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;cursor:pointer;display:grid;place-items:center;color:transparent;transition:all .2s}
-.check svg{width:15px;height:15px}
-.check:hover{border-color:var(--good);transform:scale(1.08)}
-.li.done .check{background:linear-gradient(120deg,var(--good),var(--acc3));border-color:transparent;color:#fff}
-.li .txt{flex:1;min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);word-break:break-word;cursor:text}
-.li input.edit{flex:1;min-width:0;font-family:var(--ui);font-size:.92rem;font-weight:600;color:var(--ink);background:var(--bg0);border:1px solid var(--acc);border-radius:8px;padding:.3rem .5rem}
-.li input.edit:focus{outline:none}
-.ibtn{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center;transition:all .2s;opacity:.6}
-.li:hover .ibtn{opacity:1}
-.ibtn svg{width:14px;height:14px}
-.ibtn:hover{color:var(--acc);border-color:var(--line);background:var(--surface)}
-.ibtn.del:hover{color:var(--bad)}
-.listempty{padding:1.4rem .4rem;text-align:center;color:var(--faint);font-size:.86rem;font-weight:500}
-.listempty[hidden]{display:none}
 footer{position:relative;padding:2rem 0 2.4rem;border-top:1px solid var(--line);margin-top:2rem}
 .fgrid{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;font-size:.74rem;color:var(--faint)}
 .fgrid .keys{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 auto}
@@ -518,11 +497,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   header{gap:.4rem}
   .hbtn{padding:.45rem .5rem;border-radius:10px}
   .hbtn svg{width:17px;height:17px}
-  .facts,.listbox{padding:1.1rem}
+.facts{padding:1.1rem}
   .tpill{font-size:.72rem;padding:.36rem .7rem}
   .tpill small{display:none}
-  .addbtn span{display:none}
-  .addbtn{padding:.7rem .8rem}
 }
 @media (max-width:340px){.logo b{font-size:.7rem}.hbtn{padding:.4rem .42rem}}
 @media (prefers-reduced-motion:reduce){
@@ -575,13 +552,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="sun" aria-hidden="true"><i class="rays"></i><i class="core"></i></div>
     <div id="heroPar">
       <div class="summerbanner reveal" id="summerBanner" hidden style="--d:.02s">☀ Лето уже здесь — идёт <span id="summerDay">1</span>-й день сезона</div>
-      <p class="eyebrow reveal" style="--d:.06s">обратный отсчёт · ваш часовой пояс</p>
+      <p class="eyebrow reveal" style="--d:.06s">обратный отсчёт до полуночи</p>
       <h1 class="reveal" style="--d:.14s">До <span class="yr" id="titleWord">начала лета</span> <span id="titleYear">2027</span></h1>
       <div class="targets reveal" id="targets" style="--d:.2s" role="group" aria-label="Цель отсчёта">
         <button class="tpill" data-target="auto">Авто <small>умный выбор</small></button>
         <button class="tpill" data-target="start">1 июня <small>начало</small></button>
         <button class="tpill" data-target="solstice">21 июня <small>солнцестояние</small></button>
         <button class="tpill" data-target="end">1 сентября <small>проводы</small></button>
+        <a class="tpill link" href="/">1 января <small>зимний таймер</small></a>
       </div>
       <div class="clock-stage">
         <div class="clock reveal" id="clock" data-clock="flip" style="--d:.28s" role="timer" aria-label="Время до лета"></div>
@@ -629,30 +607,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
           </div>
         </div>
         <p id="factText" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block tint2">
-    <div class="wrap">
-      <div class="sechead io"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Летний список</h2><span class="sub">сохраняется в этом браузере</span></div>
-      <div class="listbox io">
-        <div class="listmeta">
-          <span class="listcount" id="listCount">0 / 0</span>
-          <span class="listbar"><i id="listBar"></i></span>
-        </div>
-        <form class="listadd" id="listForm">
-          <input id="listInput" type="text" maxlength="90" placeholder="Что успеть этим летом? Например: встретить рассвет на воде" aria-label="Новый пункт летнего списка">
-          <button class="addbtn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Добавить</span></button>
-        </form>
-        <div class="chips" id="listChips">
-          <button class="chip active" data-filter="all" type="button">Все</button>
-          <button class="chip" data-filter="todo" type="button">Осталось</button>
-          <button class="chip" data-filter="done" type="button">Готово</button>
-          <button class="chip ghost" id="clearDone" type="button">Убрать готовые</button>
-        </div>
-        <ul id="listItems"></ul>
-        <p class="listempty" id="listEmpty" hidden>Пока пусто. Добавьте первое летнее желание ☀</p>
       </div>
     </div>
   </section>
@@ -705,7 +659,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div class="eseg" id="effectSeg"></div>
       <div class="rrow"><div class="rlab"><label for="rDensity">Плотность</label><output id="vDensity">60 %</output></div><input type="range" id="rDensity" min="0" max="100" step="1" value="60"></div>
       <div class="rrow"><div class="rlab"><label for="rSpeed">Скорость движения</label><output id="vSpeed">100 %</output></div><input type="range" id="rSpeed" min="10" max="200" step="1" value="100"></div>
-      <div class="srow"><span>Солнце и лучи<small>тёплое светило в углу неба</small></span><button class="switch" id="swSun" role="switch" aria-checked="true" aria-label="Солнце и лучи"><i></i></button></div>
+      <div class="srow"><span>Солнце и лучи<small>солнце или луна в углу неба</small></span><button class="switch" id="swSun" role="switch" aria-checked="true" aria-label="Солнце и лучи"><i></i></button></div>
       <div class="srow"><span>Волны<small>три слоя прибоя внизу экрана</small></span><button class="switch" id="swWaves" role="switch" aria-checked="true" aria-label="Волны"><i></i></button></div>
       <div class="srow"><span>Живой градиент<small>медленно плывущие цветовые пятна</small></span><button class="switch" id="swAurora" role="switch" aria-checked="true" aria-label="Живой градиент"><i></i></button></div>
     </div>
@@ -754,8 +708,8 @@ const mqWide=matchMedia('(min-width:1200px)');
 const THEMES={
   noon:{name:'Полдень на пляже',tag:'песок и бирюза',bgA:'#fff7e6',bgB:'#d9eefb',bgC:'#b3e0f2',light:true,meta:'#fdf6e8',
     particles:['#0aa5c4','#ff6b4a','#f5a524','#12a150','#2563eb','#ff9ec4'],motes:['#ffd166','#fff3c4','#ffe08a'],acc:['#0aa5c4','#ff6b4a','#f5a524']},
-  tropic:{name:'Тропический ливень',tag:'лайм и манго',bgA:'#041a16',bgB:'#07332a',bgC:'#0b4a34',light:false,meta:'#041a16',
-    particles:['#a3e635','#2dd4bf','#fb923c','#f472b6','#fde047','#38bdf8'],motes:['#d9f99d','#fef08a','#bbf7d0'],acc:['#a3e635','#2dd4bf','#fb923c']},
+  night:{name:'Лунная ночь',tag:'луна и звёзды',bgA:'#070b1c',bgB:'#101a3f',bgC:'#1b2a5e',light:false,meta:'#070b1c',
+    particles:['#8ab4ff','#c4b5fd','#7dd3fc','#e0e7ff','#fbbf24','#a5b4fc'],motes:['#e0e7ff','#c7d2fe','#bfdbfe'],acc:['#8ab4ff','#c4b5fd','#7dd3fc']},
   sunset:{name:'Закат над морем',tag:'ember и роза',bgA:'#1a0b2e',bgB:'#5b1a4a',bgC:'#b0432f',light:false,meta:'#1a0b2e',
     particles:['#ff8a4c','#f43f5e','#a78bfa','#fbbf24','#fb7185','#38bdf8'],motes:['#ffd7a8','#ffc09a','#ffe9c7'],acc:['#ff8a4c','#f43f5e','#a78bfa']},
   melon:{name:'Арбузная вечеринка',tag:'мякоть и корка',bgA:'#0a1408',bgB:'#12280f',bgC:'#1c3a14',light:false,meta:'#0a1408',
@@ -1384,122 +1338,7 @@ function toast(icon,msg,actionLabel,action){
   el.addEventListener('click',e=>{if(e.target.closest('.undo'))return;clearTimeout(tm);kill();});
   box.appendChild(el);
 }
-/* ================= ЛЕТНИЙ СПИСОК ================= */
-const LKEY='do-leta.list.v1';
-const SEED=[
-  {id:'s1',text:'Встретить рассвет на воде',done:false},
-  {id:'s2',text:'Искупаться в озере до завтрака',done:false},
-  {id:'s3',text:'Прочитать книгу в гамаке',done:true},
-  {id:'s4',text:'Пикник с арбузом и мятой',done:false},
-  {id:'s5',text:'Велопрогулка на закате',done:false},
-  {id:'s6',text:'Ночь под звёздами без телефона',done:false},
-  {id:'s7',text:'Сварить домашний лимонад',done:true},
-  {id:'s8',text:'Доехать до моря на машине',done:false}
-];
-let items=[],listFilter='all',editingId=null;
-function loadList(){
-  try{
-    const raw=JSON.parse(localStorage.getItem(LKEY)||'null');
-    if(Array.isArray(raw)&&raw.length!==undefined){
-      items=raw.filter(x=>x&&typeof x.text==='string').map(x=>({id:String(x.id||uid()),text:String(x.text).slice(0,90),done:!!x.done}));
-      return;
-    }
-  }catch(e){}
-  items=SEED.map(x=>({...x}));
-}
-function saveList(){try{localStorage.setItem(LKEY,JSON.stringify(items));}catch(e){}}
-function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderList(){
-  const ul=$('#listItems');
-  const shown=items.filter(x=>listFilter==='all'?true:(listFilter==='done'?x.done:!x.done));
-  ul.innerHTML=shown.map(x=>{
-    if(editingId===x.id){
-      return '<li class="li'+(x.done?' done':'')+'" data-id="'+x.id+'"><button type="button" class="check" aria-label="Отметить" aria-pressed="'+x.done+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></button><input class="edit" type="text" maxlength="90" value="'+esc(x.text)+'" aria-label="Изменить пункт"></li>';
-    }
-    return '<li class="li'+(x.done?' done':'')+'" data-id="'+x.id+'">'+
-      '<button type="button" class="check" aria-label="'+(x.done?'Снять отметку':'Отметить выполненным')+'" aria-pressed="'+x.done+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></button>'+
-      '<span class="txt" title="Двойной клик — изменить">'+esc(x.text)+'</span>'+
-      '<button type="button" class="ibtn edit-btn" aria-label="Изменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>'+
-      '<button type="button" class="ibtn del" aria-label="Удалить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></li>';
-  }).join('');
-  $('#listEmpty').hidden=shown.length>0;
-  $('#listEmpty').textContent=items.length===0?'Пока пусто. Добавьте первое летнее желание ☀':(listFilter==='done'?'Ещё ничего не отмечено — лето впереди ☀':'Всё сделано. Можно ничего не планировать 🌊');
-  const done=items.filter(x=>x.done).length;
-  $('#listCount').textContent=done+' / '+items.length;
-  $('#listBar').style.width=(items.length?done/items.length*100:0)+'%';
-  $('#clearDone').style.display=done?'':'none';
-  if(editingId){
-    const inp=ul.querySelector('input.edit');
-    if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}
-  }
-}
-function addItem(text){
-  const v=text.trim().slice(0,90);
-  if(!v)return false;
-  items.unshift({id:uid(),text:v,done:false});
-  saveList();renderList();sndPop();
-  return true;
-}
-function bindList(){
-  loadList();renderList();
-  $('#listForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const inp=$('#listInput');
-    if(addItem(inp.value)){inp.value='';inp.focus();}
-    else{inp.focus();toast('✍️','Напишите, что хотите успеть этим летом');}
-  });
-  $('#listChips').addEventListener('click',e=>{
-    const c=e.target.closest('.chip[data-filter]');
-    if(c){listFilter=c.dataset.filter;$$('#listChips .chip[data-filter]').forEach(b=>b.classList.toggle('active',b===c));editingId=null;renderList();sndPop();return;}
-    if(e.target.closest('#clearDone')){
-      const removed=items.filter(x=>x.done);
-      if(!removed.length)return;
-      const snapshot=items.slice();
-      items=items.filter(x=>!x.done);saveList();renderList();sndThud();
-      toast('🧺','Убрано готовых: '+removed.length,'Вернуть',()=>{items=snapshot;saveList();renderList();sndDing();});
-    }
-  });
-  $('#listItems').addEventListener('click',e=>{
-    const li=e.target.closest('.li');if(!li)return;
-    const id=li.dataset.id,it=items.find(x=>x.id===id);if(!it)return;
-    if(e.target.closest('.check')){
-      it.done=!it.done;saveList();renderList();
-      if(it.done){sndDing();const r=li.getBoundingClientRect();explode(r.left+18,r.top+18,pick(themeMeta().particles),18,true);}
-      else sndPop();
-      return;
-    }
-    if(e.target.closest('.edit-btn')){editingId=id;renderList();return;}
-    if(e.target.closest('.del')){
-      const idx=items.findIndex(x=>x.id===id);
-      const removed=items[idx];
-      items.splice(idx,1);saveList();renderList();sndThud();
-      toast('🗑️','Удалено: «'+esc(removed.text.length>28?removed.text.slice(0,28)+'…':removed.text)+'»','Вернуть',()=>{items.splice(Math.min(idx,items.length),0,removed);saveList();renderList();sndDing();});
-    }
-  });
-  $('#listItems').addEventListener('dblclick',e=>{
-    const t=e.target.closest('.txt');if(!t)return;
-    editingId=e.target.closest('.li').dataset.id;renderList();
-  });
-  $('#listItems').addEventListener('keydown',e=>{
-    if(!e.target.classList.contains('edit'))return;
-    const id=e.target.closest('.li').dataset.id;
-    if(e.key==='Enter'){e.preventDefault();commitEdit(id,e.target.value);}
-    else if(e.key==='Escape'){e.preventDefault();editingId=null;renderList();}
-  });
-  $('#listItems').addEventListener('focusout',e=>{
-    if(!e.target.classList||!e.target.classList.contains('edit'))return;
-    const li=e.target.closest('.li');if(!li)return;
-    setTimeout(()=>{if(editingId===li.dataset.id)commitEdit(li.dataset.id,e.target.value);},0);
-  });
-}
-function commitEdit(id,value){
-  const it=items.find(x=>x.id===id);
-  const v=value.trim().slice(0,90);
-  editingId=null;
-  if(it&&v&&v!==it.text){it.text=v;saveList();sndPop();}
-  renderList();
-}
+
 /* ================= ФАКТЫ ================= */
 let factI=0,factSwap=null,factAuto=null;
 function showFact(i,manual){
@@ -1547,7 +1386,7 @@ function bindEvents(){
   });
   document.addEventListener('fullscreenchange',()=>{bf.classList.toggle('active',!!document.fullscreenElement);scheduleFit();});
   $('#targets').addEventListener('click',e=>{
-    const b=e.target.closest('.tpill');if(!b)return;
+    const b=e.target.closest('.tpill');if(!b||!b.dataset.target)return;
     cfg.target=b.dataset.target;computeTime();lastSec=null;lastDiff=targetTs-Date.now();buildClock();syncUI();save();sndPop();
     toast('🎯','Цель: '+(cfg.target==='auto'?'авто — '+TARGETS[activeTarget].word:TARGETS[cfg.target].word));
   });
@@ -1615,7 +1454,7 @@ function bindEvents(){
   window.addEventListener('pointerdown',e=>{
     unlockAudio();
     if(cheerOpen){if(!e.target.closest('button,a'))launch(e.clientX);return;}
-    if(e.target.closest('button,a,input,select,label,.studio,header,.cheer,.listbox'))return;
+    if(e.target.closest('button,a,input,select,label,.studio,header,.cheer'))return;
     explode(e.clientX,e.clientY,pick(themeMeta().particles),26,true);
   });
   window.addEventListener('keydown',e=>{
@@ -1653,7 +1492,6 @@ function init(){
   sizeCanvases();
   applyAll(true);
   bindEvents();
-  bindList();
   showFact(0,false);
   factAuto=setInterval(()=>showFact(factI+1,false),14000);
   const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}},{threshold:0.12});
