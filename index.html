@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru" data-theme="polar">
 <head>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114671748', 'ym');
-
-    ym(114671748, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114671748" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Обратный отсчёт до Нового года в вашем часовом поясе. Темы, стили табло, снег и салют — соберите свою комбинацию.">
@@ -29,7 +16,7 @@
 <meta property="og:title" content="Таймер до Нового года — обратный отсчёт до полуночи">
 <meta property="og:description" content="Точный отсчёт до 1 января в вашем часовом поясе. Темы, стили табло, снег и салют.">
 <meta property="og:url" content="https://dopolunochi.xyz/">
-<meta property="og:image" content="https://dopolunochi/og.jpg">
+<meta property="og:image" content="https://dopolunochi.xyz/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"дополуночи — таймер до Нового года","url":"https://dopolunochi.xyz/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
@@ -511,6 +498,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </style>
 </head>
 <body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114671748', 'ym');
+
+    ym(114671748, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114671748" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <noscript><div style="padding:6rem 2rem;text-align:center;font-family:sans-serif">Для обратного отсчёта нужен включённый JavaScript ❄</div></noscript>
 
 <div class="bg-fill" id="bgA"></div>
@@ -612,6 +612,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="wrap fgrid">
       <span>❄ настройки хранятся в этом браузере · клик по фону — искры</span>
       <span class="keys"><kbd>S</kbd> оформление <kbd>M</kbd> звук <kbd>F</kbd> салют <kbd>R</kbd> случайный стиль</span>
+      <a class="toplink" href="/leto/">таймер до лета →</a>
       <a class="toplink" href="#top">наверх <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
     </div>
     <div class="wrap fnote">
@@ -1193,11 +1194,48 @@ function onSecond(diff,now){
 }
 /* ================= ПРИМЕНЕНИЕ ОФОРМЛЕНИЯ ================= */
 const bgLayers=[$('#bgA'),$('#bgB')];let bgActive=0;
+function paintFavicon(t){
+  const a=t.acc[0],b=t.acc[1],bg1=t.bgB,bg2=t.bgC,ink=t.light?'#0f2547':'#ffffff';
+  const arm='M0 0V-21M0 -11l-6.5 -6M0 -11l6.5 -6M0 -16.5l-4.5 -4.2M0 -16.5l4.5 -4.2';
+  const tip='M0 -28.5L3.4 -24.5 0 -20.5 -3.4 -24.5Z';
+  let arms='',tips='';
+  for(let i=0;i<6;i++){const r="rotate("+(i*60)+")";arms+="<path d='"+arm+"' transform='"+r+"'/>";tips+="<path d='"+tip+"' transform='"+r+"'/>";}
+  const svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"+
+    "<defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='"+bg1+"'/><stop offset='1' stop-color='"+bg2+"'/></linearGradient>"+
+    "<linearGradient id='f' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='"+ink+"'/><stop offset='1' stop-color='"+a+"'/></linearGradient></defs>"+
+    "<rect width='64' height='64' rx='14' fill='url(#b)'/>"+
+    "<g transform='translate(32 32)'><g fill='none' stroke='url(#f)' stroke-width='3.2' stroke-linecap='round'>"+arms+
+    "<path d='M0 -8L6.9 -4 6.9 4 0 8 -6.9 4 -6.9 -4Z'/></g><g fill='"+a+"'>"+tips+"</g>"+
+    "<circle r='2.6' fill='"+b+"'/></g></svg>";
+  const link=document.getElementById('favicon');
+  if(link)link.href='data:image/svg+xml,'+encodeURIComponent(svg);
+  try{
+    const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,bg1);g.addColorStop(1,bg2);
+    x.fillStyle=g;x.fillRect(0,0,180,180);
+    x.translate(90,90);x.scale(2.5,2.5);
+    x.strokeStyle=a;x.fillStyle=a;x.lineWidth=3.2;x.lineCap='round';
+    for(let i=0;i<6;i++){
+      x.save();x.rotate(i*Math.PI/3);
+      x.beginPath();x.moveTo(0,0);x.lineTo(0,-21);
+      x.moveTo(0,-11);x.lineTo(-6.5,-17);x.moveTo(0,-11);x.lineTo(6.5,-17);
+      x.moveTo(0,-16.5);x.lineTo(-4.5,-20.7);x.moveTo(0,-16.5);x.lineTo(4.5,-20.7);x.stroke();
+      x.beginPath();x.moveTo(0,-28.5);x.lineTo(3.4,-24.5);x.lineTo(0,-20.5);x.lineTo(-3.4,-24.5);x.closePath();x.fill();
+      x.restore();
+    }
+    x.beginPath();
+    for(let i=0;i<6;i++){const an=-Math.PI/2+i*Math.PI/3,px=Math.cos(an)*8,py=Math.sin(an)*8;if(i)x.lineTo(px,py);else x.moveTo(px,py);}
+    x.closePath();x.stroke();
+    x.fillStyle=b;x.beginPath();x.arc(0,0,2.6,0,6.283);x.fill();
+    const ai=document.getElementById('appleIcon');if(ai)ai.href=c.toDataURL('image/png');
+  }catch(e){}
+}
 function applyTheme(instant){
   const t=themeMeta();
   document.documentElement.dataset.theme=cfg.theme;
   document.documentElement.classList.toggle('light',t.light);
   $('#metaTheme').setAttribute('content',t.meta);
+  paintFavicon(t);
   const next=bgLayers[1-bgActive],old=bgLayers[bgActive];
   next.style.background='linear-gradient(165deg,'+t.bgA+' 0%,'+t.bgB+' 48%,'+t.bgC+' 100%)';
   if(instant){next.classList.add('show');old.classList.remove('show');}
@@ -1247,6 +1285,7 @@ function syncUI(){
   for(const id in sw)$('#'+id).setAttribute('aria-checked',String(cfg[sw[id]]));
   $('#btnSound').classList.toggle('muted',!cfg.sound);
   $('#btnSound').setAttribute('aria-label',cfg.sound?'Выключить звук':'Включить звук');
+  $('#btnSound').setAttribute('aria-label',cfg.sound?'Выключить звук':'Включить звук');
 }
 /* ---- тосты ---- */
 function toast(icon,msg){
@@ -1292,8 +1331,6 @@ function bindEvents(){
   $('#tzPill').addEventListener('click',()=>{openDrawer();setTimeout(()=>$('#tzSelect').focus(),400);});
   $('#cheerClose').addEventListener('click',closeCheer);
   $('#btnSound').addEventListener('click',toggleSound);
-  const cs=document.getElementById('cheerSound');
-  if(cs){cs.classList.toggle('muted',!cfg.sound);cs.setAttribute('aria-label',cfg.sound?'Выключить звук':'Включить звук');}
   $('#swSound').addEventListener('click',toggleSound);
   const bf=$('#btnFull');
   if(!document.documentElement.requestFullscreen)bf.style.display='none';
